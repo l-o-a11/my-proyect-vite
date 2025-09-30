@@ -1,6 +1,7 @@
 import { useNavigate, useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import productoService from "../productos/productoservi";
+import "./productosfromup.css";
 
 export default function Upproductos() {
   const { id } = useParams();

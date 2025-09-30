@@ -103,7 +103,6 @@
 }
 
 .productos-container tbody tr:hover {
-  background: #f9fafb;
   transform: scale(1.01);
   box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
 }
@@ -222,7 +221,6 @@
     max-width: 200px;
     overflow: hidden;
     text-overflow: ellipsis;
-    white-space: nowrap;
   }
 }
 
@@ -263,6 +261,7 @@
     width: 100%;
   }
 
+  
   .productos-container tbody tr {
     margin-bottom: 1rem;
     background: #fff;
@@ -277,6 +276,7 @@
     font-size: 0.9rem;
     display: flex;
     justify-content: space-between;
+    flex-direction: column;
     align-items: center;
   }
 
@@ -296,6 +296,6 @@
     gap: 0.5rem;
   }
   .productos-container tbody tr td:nth-child(6) button {
-    width: 30%;
+    width: 6 0%;
   }
 }
