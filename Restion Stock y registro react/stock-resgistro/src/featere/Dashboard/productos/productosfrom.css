@@ -1,0 +1,212 @@
+/* Título del formulario */
+h1 {
+  font-size: 2rem;
+  color: #ffffff;
+  font-weight: 700;
+  margin: 0 0 2rem 0;
+  text-align: center;
+}
+
+
+
+/* Formulario */
+/* Formulario de productos */
+.form-productos {
+  max-width: 1200px;   /* ocupa más espacio en pantallas grandes */
+  width: 100%;
+  margin: 2rem auto;
+  padding: 3rem;
+  background: #ffffff;
+  border-radius: 1.5rem;
+  box-shadow: 0 10px 40px rgba(102, 126, 234, 0.15);
+  border: 2px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  animation: slideIn 0.4s ease;
+}
+
+/* Responsive para móviles */
+@media (max-width: 768px) {
+  .form-productos {
+    margin: 1rem;
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .form-productos {
+    padding: 1.25rem;
+  }
+}
+
+/* Labels */
+form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-weight: 600;
+  color: #2c3041;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+/* Inputs y Textarea */
+form input[type="text"],
+form input[type="number"],
+form textarea {
+  padding: 0.875rem 1.25rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  color: #1f2937;
+  transition: all 0.3s ease;
+  background: #f9fafb;
+  font-family: inherit;
+}
+
+form input[type="text"]:focus,
+form input[type="number"]:focus,
+form textarea:focus {
+  outline: none;
+  border-color: #667eea;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+  transform: translateY(-2px);
+}
+
+form input[type="text"]:hover,
+form input[type="number"]:hover,
+form textarea:hover {
+  border-color: #d1d5db;
+}
+
+/* Textarea específico */
+form textarea {
+  min-height: 120px;
+  resize: vertical;
+  font-family: inherit;
+}
+
+/* Mensajes de error */
+form .text-red-500 {
+  color: #ef4444;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-top: 0.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+form .text-red-500::before {
+  content: "⚠";
+  font-size: 1rem;
+}
+
+/* Input con error */
+form label:has(.text-red-500) input,
+form label:has(.text-red-500) textarea {
+  border-color: #ef4444;
+  background: #fef2f2;
+}
+
+form label:has(.text-red-500) input:focus,
+form label:has(.text-red-500) textarea:focus {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+}
+
+/* Botón submit */
+form input[type="submit"] {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #ffffff;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+  position: relative;
+  overflow: hidden;
+  margin-top: 1rem;
+}
+
+form input[type="submit"]::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+form input[type="submit"]:hover::before {
+  left: 100%;
+}
+
+form input[type="submit"]:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+}
+
+form input[type="submit"]:active {
+  transform: translateY(-1px);
+}
+
+form input[type="submit"]:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Animación de entrada */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  form {
+    margin: 1rem;
+    padding: 1.5rem;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  form {
+    padding: 1.25rem;
+  }
+
+  h1 {
+    font-size: 1.375rem;
+  }
+
+  form input[type="text"],
+  form input[type="number"],
+  form textarea {
+    padding: 0.75rem 1rem;
+    font-size: 0.9375rem;
+  }
+}

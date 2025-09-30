@@ -1,0 +1,301 @@
+/* Contenedor principal */
+.productos-container {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Header con título y botón */
+.productos-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+/* Título */
+.productos-container h1 {
+  font-size: 1.875rem;
+  color: #1f2937;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* Botón Crear */
+.btn-crear {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #ffffff;
+  border: none;
+  padding: 0.875rem 2rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-crear::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn-crear:hover::before {
+  left: 100%;
+}
+
+.btn-crear:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+}
+
+.btn-crear:active {
+  transform: translateY(-1px);
+}
+
+/* Tabla */
+.productos-container table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* Encabezados */
+.productos-container thead {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.productos-container thead th {
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+.productos-container tbody td {
+  padding: 1rem;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 0.95rem;
+  color: #4b5563;
+}
+
+/* Filas del tbody */
+.productos-container tbody tr {
+  border-bottom: 1px solid #e5e7eb;
+  transition: all 0.3s ease;
+}
+
+.productos-container tbody tr:last-child {
+  border-bottom: none;
+}
+
+.productos-container tbody tr:hover {
+  background: #f9fafb;
+  transform: scale(1.01);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+}
+
+/* Celdas */
+.productos-container tbody tr td {
+  padding: 1.25rem 1.5rem;
+  color: #4b5563;
+  font-size: 0.95rem;
+}
+
+/* Nombre - primera columna */
+.productos-container tbody tr td:nth-child(1) {
+  color: #1f2937;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+/* Descripción */
+.productos-container tbody tr td:nth-child(2) {
+  color: #6b7280;
+  max-width: 300px;
+}
+
+/* Precio */
+.productos-container tbody tr td:nth-child(3) {
+  color: #10b981;
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+
+/* Stock */
+.productos-container tbody tr td:nth-child(4) {
+  color: #667eea;
+  font-weight: 600;
+}
+
+/* Categoría */
+.productos-container tbody tr td:nth-child(5) {
+  font-weight: 600;
+}
+
+.productos-container tbody tr td:nth-child(5)::first-letter {
+  text-transform: uppercase;
+}
+
+/* Acciones */
+.productos-container tbody tr td:nth-child(6) {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+/* Botón Editar */
+.productos-container tbody tr td:nth-child(6) button:first-child {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: #ffffff;
+  border: none;
+  padding: 0.625rem 1.25rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  font-size: 0.8125rem;
+  letter-spacing: 0.025em;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+}
+
+.productos-container tbody tr td:nth-child(6) button:first-child:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.5);
+}
+
+.productos-container tbody tr td:nth-child(6) button:first-child:active {
+  transform: translateY(0);
+}
+
+/* Botón Remover */
+.productos-container tbody tr td:nth-child(6) button:last-child {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: #ffffff;
+  border: none;
+  padding: 0.625rem 1.25rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  font-size: 0.8125rem;
+  letter-spacing: 0.025em;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+}
+
+.productos-container tbody tr td:nth-child(6) button:last-child:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.5);
+}
+
+.productos-container tbody tr td:nth-child(6) button:last-child:active {
+  transform: translateY(0);
+}
+
+/* Mensaje sin productos */
+.productos-container tbody tr td[colspan="6"] {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #9ca3af;
+  font-size: 1.125rem;
+  font-style: italic;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .productos-container tbody tr td:nth-child(2) {
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 992px) {
+  .productos-container {
+    padding: 1rem;
+    overflow-x: auto;
+  }
+
+  .productos-container table {
+    min-width: auto;
+  }
+
+  .productos-container h1 {
+    font-size: 1.5rem;
+  }
+
+  .btn-crear {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.8125rem;
+  }
+   .btn-crear {
+    padding: 0.75rem 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Ocultar cabecera */
+  .productos-container thead {
+    display: none;
+  }
+
+  /* Cada fila se vuelve una tarjeta */
+  .productos-container tbody,
+  .productos-container tr,
+  .productos-container td {
+    display: block;
+    width: 100%;
+  }
+
+  .productos-container tbody tr {
+    margin-bottom: 1rem;
+    background: #fff;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  }
+
+  .productos-container tbody td {
+    border: none;
+    padding: 0.5rem 0;
+    font-size: 0.9rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* Etiquetas dinámicas (simulan cabecera) */
+  .productos-container tbody td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #374151;
+    flex: 1;
+    margin-right: 0.5rem;
+  }
+
+  /* Botones ocupan todo el ancho */
+  .productos-container tbody tr td:nth-child(6) {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .productos-container tbody tr td:nth-child(6) button {
+    width: 30%;
+  }
+}

@@ -1,0 +1,344 @@
+/* Contenedor principal del formulario */
+.max-w-xl {
+  max-width: 48rem;
+  margin: 2rem auto;
+}
+
+.mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.p-4 {
+  padding: 2.5rem;
+}
+
+.bg-white {
+  background: linear-gradient(to bottom, #ffffff 0%, #f8f9ff 100%);
+  border: 1px solid #e5e7eb;
+}
+
+.shadow {
+  box-shadow: 0 10px 25px -5px rgba(102, 126, 234, 0.1), 0 10px 10px -5px rgba(102, 126, 234, 0.04);
+}
+
+.rounded {
+  border-radius: 1rem;
+}
+
+/* Título */
+.text-xl {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+.mb-4 {
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #f3f4f6;
+}
+
+/* Formulario */
+.space-y-4 > * + * {
+  margin-top: 1.5rem;
+}
+
+/* Labels */
+.block {
+  display: block;
+}
+
+.mb-1 {
+  margin-bottom: 0.625rem;
+}
+
+.font-semibold {
+  font-weight: 600;
+  color: #4b5563;
+  font-size: 0.95rem;
+  letter-spacing: 0.025em;
+}
+
+/* Inputs y Selects */
+.w-full {
+  width: 100%;
+}
+
+.border {
+  border: 2px solid #e5e7eb;
+}
+
+.px-2 {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.py-1 {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+select.w-full,
+input[type="number"].w-full {
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background-color: #ffffff;
+  background-image: linear-gradient(to bottom, #ffffff 0%, #f9fafb 100%);
+}
+
+select.w-full:focus,
+input[type="number"].w-full:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+  background-image: linear-gradient(to bottom, #ffffff 0%, #faf5ff 100%);
+}
+
+select.w-full:hover,
+input[type="number"].w-full:hover {
+  border-color: #a5b4fc;
+}
+
+/* Botón Agregar */
+.bg-blue-500 {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.bg-blue-500::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.bg-blue-500:hover::before {
+  left: 100%;
+}
+
+.text-white {
+  color: #ffffff;
+}
+
+.px-3 {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.py-1 {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+button.bg-blue-500 {
+  border: none;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+  font-size: 1rem;
+  padding: 0.875rem 2rem;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+  color: #ffffff;
+}
+
+button.bg-blue-500:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+}
+
+button.bg-blue-500:active {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* Sección de detalles */
+.mt-4 {
+  margin-top: 1.5rem;
+}
+
+.mb-2 {
+  margin-bottom: 0.75rem;
+}
+
+/* Tabla */
+table.w-full {
+  border-collapse: collapse;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgba(102, 126, 234, 0.1);
+  border: 2px solid #e5e7eb;
+}
+
+.bg-gray-200 {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+table thead tr th {
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: #ffffff;
+  border-bottom: none;
+  font-size: 0.95rem;
+  letter-spacing: 0.025em;
+}
+
+table tbody tr {
+  transition: all 0.2s ease;
+  background-color: #ffffff;
+}
+
+table tbody tr:hover {
+  background: linear-gradient(to right, #faf5ff 0%, #f3e8ff 100%);
+  transform: scale(1.01);
+}
+
+table tbody tr td {
+  padding: 1rem;
+  border-bottom: 1px solid #e5e7eb;
+  color: #4b5563;
+  font-size: 0.95rem;
+}
+
+table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Botón Eliminar */
+.text-red-500 {
+  color: #ef4444;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  transition: all 0.2s ease;
+}
+
+.text-red-500:hover {
+  color: #dc2626;
+  background-color: #fee2e2;
+}
+
+/* Total */
+.text-right {
+  text-align: right;
+}
+
+.mt-2 {
+  margin-top: 1rem;
+}
+
+div.text-right.mt-2 {
+  font-size: 1.25rem;
+  color: #1f2937;
+  padding: 1.25rem;
+  background: linear-gradient(135deg, #f3f4f6 0%, #e0e7ff 100%);
+  border-radius: 0.75rem;
+  margin-top: 1.25rem;
+  border: 2px solid #c7d2fe;
+  font-weight: 700;
+}
+
+/* Botón Crear Orden */
+.bg-green-600 {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.bg-green-600::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.bg-green-600:hover::before {
+  left: 100%;
+}
+
+.px-4 {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.py-2 {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+button.bg-green-600 {
+  border: none;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+  font-size: 1rem;
+  padding: 0.875rem 2rem;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+  color: #ffffff;
+}
+
+button.bg-green-600:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+}
+
+button.bg-green-600:active {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .p-4 {
+    padding: 1rem;
+  }
+
+  .text-xl {
+    font-size: 1.25rem;
+  }
+
+  table.w-full {
+    font-size: 0.875rem;
+  }
+
+  table thead tr th,
+  table tbody tr td {
+    padding: 0.5rem;
+  }
+
+  button.bg-blue-500,
+  button.bg-green-600 {
+    font-size: 0.875rem;
+  }
+}

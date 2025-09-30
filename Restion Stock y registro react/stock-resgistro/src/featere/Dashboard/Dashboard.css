@@ -1,0 +1,171 @@
+/* Reset y layout principal */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background: #f5f7fa;
+  overflow-x: hidden;
+}
+
+/* Contenedor del dashboard */
+h2.text-xl.font-bold {
+  color: #ffffff !important;
+  background-color: #ffffff !important;
+}
+
+/* Menú lateral */
+ul {
+  width: 260px;
+  background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+  padding: 2rem 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  height: 100vh;
+  left: 0;
+  top: 0;
+  box-shadow: 4px 0 10px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+}
+
+/* Items del menú */
+ul li {
+  margin: 0;
+  padding: 0;
+}
+
+ul li a {
+  display: block;
+  padding: 1rem 1.5rem;
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  border-left: 4px solid transparent;
+  position: relative;
+}
+
+ul li a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border-left-color: #fff;
+  padding-left: 2rem;
+}
+
+ul li a.active {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border-left-color: #fff;
+  font-weight: 600;
+}
+
+/* Información del usuario en el menú */
+ul::before {
+  content: "Usuario";
+  display: block;
+  padding: 1.5rem 1.5rem 2rem;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  margin-bottom: 1rem;
+}
+
+/* Contenedor del outlet */
+.outlet-container {
+  flex: 1;
+  margin-left: 260px;
+  padding: 2rem;
+  background: #f5f7fa;
+  min-height: 100vh;
+}
+
+/* Estilos internos del contenido */
+.outlet-container > * {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Responsive para tablets */
+@media (max-width: 768px) {
+  ul {
+    width: 200px;
+  }
+
+  .outlet-container {
+    margin-left: 200px;
+    padding: 1.5rem;
+  }
+
+  ul li a {
+    font-size: 0.9rem;
+    padding: 0.875rem 1.25rem;
+  }
+
+  ul::before {
+    font-size: 1rem;
+    padding: 1.25rem 1.25rem 1.5rem;
+  }
+}
+
+/* Responsive para móviles */
+@media (max-width: 640px) {
+  ul {
+    width: 100%;
+    height: auto;
+    position: fixed;
+    bottom: 0;
+    top: auto;
+    flex-direction: row;
+    padding: 0;
+    background: linear-gradient(90deg, #667eea 0%, #1a181d 100%);
+    box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  ul::before {
+    display: none;
+  }
+
+  ul li {
+    flex: 1;
+  }
+
+  ul li a {
+    padding: 1rem 0.5rem;
+    text-align: center;
+    font-size: 0.85rem;
+    border-left: none;
+    border-top: 4px solid transparent;
+  }
+
+  ul li a:hover,
+  ul li a.active {
+    padding: 1rem 0.5rem;
+    border-left: none;
+    border-top-color: #fff;
+  }
+
+  .outlet-container {
+    margin-left: 0;
+    margin-bottom: 70px;
+    padding: 1rem;
+  }
+}
+
+/* Para pantallas muy pequeñas */
+@media (max-width: 360px) {
+  ul li a {
+    font-size: 0.75rem;
+    padding: 0.875rem 0.25rem;
+  }
+
+  .outlet-container {
+    padding: 0.75rem;
+  }
+}
