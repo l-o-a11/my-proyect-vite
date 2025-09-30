@@ -39,7 +39,8 @@ ul li {
   padding: 0;
 }
 
-ul li a {
+ul li a,
+ul li button {
   display: block;
   padding: 1rem 1.5rem;
   color: rgba(255, 255, 255, 0.9);
@@ -49,21 +50,30 @@ ul li a {
   transition: all 0.3s ease;
   border-left: 4px solid transparent;
   position: relative;
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
 }
 
-ul li a:hover {
+ul li a:hover,
+ul li button:hover {
   background: rgba(255, 255, 255, 0.1);
   color: #fff;
   border-left-color: #fff;
   padding-left: 2rem;
 }
 
-ul li a.active {
+ul li a.active,
+ul li button.active {
   background: rgba(255, 255, 255, 0.15);
   color: #fff;
   border-left-color: #fff;
   font-weight: 600;
 }
+
+
 
 /* Información del usuario en el menú */
 ul::before {
@@ -136,7 +146,8 @@ ul::before {
     flex: 1;
   }
 
-  ul li a {
+  ul li a,
+  ul li button {
     padding: 1rem 0.5rem;
     text-align: center;
     font-size: 0.85rem;
@@ -144,8 +155,10 @@ ul::before {
     border-top: 4px solid transparent;
   }
 
-  ul li a:hover,
-  ul li a.active {
+   ul li a:hover,
+  ul li a.active,
+  ul li button:hover,
+  ul li button.active {
     padding: 1rem 0.5rem;
     border-left: none;
     border-top-color: #fff;

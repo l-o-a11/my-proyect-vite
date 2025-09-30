@@ -4,7 +4,7 @@ export default function Inicio() {
  
   return (
     <> 
-      <h1>Welcome </h1>
+      <h1>Bienvenidos </h1>
       
     </>
   );

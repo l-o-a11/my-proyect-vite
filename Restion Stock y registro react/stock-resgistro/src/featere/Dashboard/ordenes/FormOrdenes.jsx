@@ -126,21 +126,22 @@ export default function FormOrdenes() {
         {detalles.length > 0 && (
           <div className="mt-4">
             <h3 className="font-bold mb-2">Detalles</h3>
+            <div className="table-container">
             <table className="w-full border">
               <thead>
                 <tr className="bg-gray-200">
-                  <th className="border px-2">Producto</th>
-                  <th className="border px-2">Cantidad</th>
-                  <th className="border px-2">Subtotal</th>
+                  <th data-label="Producto" className="border px-2">Producto</th>
+                  <th data-label="Cantidad" className="border px-2">Cantidad</th>
+                  <th data-label="Precio" className="border px-2">Subtotal</th>
                   <th className="border px-2">Acción</th>
                 </tr>
               </thead>
               <tbody>
                 {detalles.map((d, i) => (
                   <tr key={i}>
-                    <td className="border px-2">{d.nombre}</td>
-                    <td className="border px-2">{d.cantidad}</td>
-                    <td className="border px-2">${d.subtotal}</td>
+                    <td data-label="Producto" className="border px-2">{d.nombre}</td>
+                    <td data-label="Cantidad" className="border px-2">{d.cantidad}</td>
+                    <td data-label="Precio" className="border px-2">${d.subtotal}</td>
                     <td className="border px-2">
                       <button
                         type="button"
@@ -153,7 +154,7 @@ export default function FormOrdenes() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
             <div className="text-right mt-2 font-bold">
               Total: ${detalles.reduce((acc, d) => acc + d.subtotal, 0)}
             </div>

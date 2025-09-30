@@ -1,7 +1,8 @@
 /* Contenedor principal del formulario */
 .max-w-xl {
-  max-width: 48rem;
+   max-width: 90%; /* antes era 48rem, ahora más flexible */
   margin: 2rem auto;
+  min-width: 60vh; /* asegura que no se reduzca demasiado en móviles */
 }
 
 .mx-auto {
@@ -180,12 +181,16 @@ button.bg-blue-500:active {
 }
 
 /* Tabla */
+
+
 table.w-full {
+  width: 100%; /* asegurar que ocupe todo el contenedor */
   border-collapse: collapse;
   border-radius: 0.75rem;
   overflow: hidden;
   box-shadow: 0 4px 6px -1px rgba(102, 126, 234, 0.1);
   border: 2px solid #e5e7eb;
+  table-layout: auto;
 }
 
 .bg-gray-200 {
@@ -198,7 +203,7 @@ table thead tr th {
   font-weight: 600;
   color: #ffffff;
   border-bottom: none;
-  font-size: 0.95rem;
+  font-size: 0.70rem;
   letter-spacing: 0.025em;
 }
 
@@ -320,25 +325,42 @@ button.bg-green-600:active {
 
 /* Responsive */
 @media (max-width: 640px) {
-  .p-4 {
-    padding: 1rem;
+  table.w-full,
+  table thead,
+  table tbody,
+  table tr,
+  table th,
+  table td {
+    display: block; /* todo se vuelve un bloque */
+    width: 100%;
   }
 
-  .text-xl {
-    font-size: 1.25rem;
+  table thead {
+    display: none; /* ocultamos encabezado */
   }
 
-  table.w-full {
-    font-size: 0.875rem;
-  }
-
-  table thead tr th,
-  table tbody tr td {
+  table tbody tr {
+    margin-bottom: 1rem;
+    border: 2px solid #e5e7eb;
+    border-radius: 0.75rem;
     padding: 0.5rem;
+    background-color: #ffffff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
   }
 
-  button.bg-blue-500,
-  button.bg-green-600 {
+  table tbody tr td {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0.25rem;
     font-size: 0.875rem;
+    border: none;
+    word-wrap: break-word;
+  }
+
+  table tbody tr td::before {
+    content: attr(data-label); /* usa el atributo data-label para mostrar título */
+    font-weight: 600;
+    color: #4b5563;
+    margin-right: 0.5rem;
   }
 }

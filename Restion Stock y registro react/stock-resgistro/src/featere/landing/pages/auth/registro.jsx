@@ -26,8 +26,8 @@ export default function Registro() {
     let errorMsg = "";
 
     if (name === "nombre") {
-      if (value.trim().length < 4) {
-        errorMsg = "El nombre debe tener al menos 4 caracteres";
+      if (value.trim().length < 4 || value.trim().length > 20) {
+        errorMsg = "El nombre debe tener al menos 4 a 20 caracteres";
       }
     }
 
@@ -35,12 +35,14 @@ export default function Registro() {
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (!emailRegex.test(value)) {
         errorMsg = "El correo no es válido";
-      }
+      }else if (value.length < 8 || value.length > 50) {
+    errorMsg = "El correo debe tener entre 8 y 50 caracteres";
+  }
     }
 
     if (name === "password") {
-      if (value.length < 6) {
-        errorMsg = "La contraseña debe tener al menos 6 caracteres";
+      if (value.length < 4) {
+        errorMsg = "La contraseña debe tener al menos 8 caracteres";
       }
     }
 
@@ -77,10 +79,7 @@ export default function Registro() {
   e.preventDefault();
 
   const data = await authServices.register(formData);
-  console.log("datos a guardar:", data);
-
   if (data && data._id) {  //  el usuario se creó correctamente
-    alert("Registro exitoso ");
     setTimeout(() => {
       navigate("/"); // redirige al login
     }, 1500);

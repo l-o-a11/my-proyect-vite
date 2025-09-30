@@ -13,6 +13,7 @@ body {
   justify-content: center;
   align-items: center;
   padding: 1rem;
+  text-align: center; /* centra textos por defecto */
 }
 
 /* Contenedor principal (el componente raíz) */
@@ -21,6 +22,10 @@ body > div,
   width: 100%;
   max-width: 420px;
   margin: 0 auto;
+  display: flex;
+  flex-direction: column; /* organiza título y formulario verticalmente */
+  justify-content: center;
+  align-items: center;
 }
 
 /* Título */

@@ -29,7 +29,6 @@
   margin-bottom: 2rem;
 }
 
-
 /* Botón Crear */
 .p-4 > button {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -80,10 +79,12 @@
 table.min-w-full {
   display: none;
 }
+
 h2.text-xl.font-bold {
   color: #ffffff !important;
   background-color: #ffffff !important;
 }
+
 /* Crear contenedor de tarjetas */
 .p-4 > div > tbody {
   display: grid;
@@ -92,11 +93,41 @@ h2.text-xl.font-bold {
   margin-top: 2rem;
   width: 100%;
 }
+
+ul.ul-orden{
+ width: 260px;
+  padding: 2rem 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  height: 100vh;
+  left: 0;
+  top: 0;
+  box-shadow: 4px 0 10px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+}
+.ul-orden li{
+    margin: 0;
+  padding: 0;
+}
+
+.ul-orden::before {
+  display: none;
+  padding: 1.5rem 1.5rem 2rem;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  margin-bottom: 1rem;
+}
+
 @media (min-width: 1200px) {
   .p-4 > div > tbody {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
 /* Para pantallas medianas → ajustamos */
 @media (max-width: 992px) {
   .p-4 > div > tbody {
@@ -109,7 +140,15 @@ h2.text-xl.font-bold {
   .p-4 > div > tbody {
     grid-template-columns: 1fr;
   }
+  .ul-orden{
+    width: 200px;
+  }
+  .ul-orden::before{
+    font-size: 1rem;
+    padding: 1.25rem 1.25rem 1.5rem;
+  }
 }
+
 /* Tarjetas individuales */
 .p-4 > div > tbody tr {
   display: flex;
@@ -193,7 +232,6 @@ h2.text-xl.font-bold {
 .p-4 > div > tbody tr td:nth-child(4) {
   overflow: visible;
   max-height: none;
-  
 }
 
 .p-4 > div > tbody tr td:nth-child(4) ul {
@@ -237,6 +275,15 @@ h2.text-xl.font-bold {
   position: relative;
   color: #4b5563;
   transition: all 0.2s ease;
+  min-width: 0;
+  word-break: break-word;
+}
+
+/* Mantener formato de br en todas las resoluciones */
+.p-4 > div > tbody tr td:nth-child(4) ul li br {
+  display: block;
+  content: "";
+  margin: 0.25rem 0;
 }
 
 .p-4 > div > tbody tr td:nth-child(4) ul li:hover {
@@ -343,42 +390,23 @@ h2.text-xl.font-bold {
     padding: 1rem;
   }
 
-  tbody {
+  .p-4 > div > tbody {
     grid-template-columns: 1fr;
   }
 
-.text-xl {
-  font-size: 1.875rem;
-  color: #ffffff !important; /* fuerza blanco */
-  margin: 0;
-  font-weight: 700;
-}
-.p-4 > button,
-.mb-4 > button {
-  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%) !important;
-  color: #ffffff;
-  border: none;
-  padding: 0.875rem 2rem;
-  border-radius: 0.75rem;
-  font-weight: 600;
-  font-size: 0.875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.025em;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
-  position: relative;
-  overflow: hidden;
-}
-
-.p-4 > button:hover,
-.mb-4 > button:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 25px rgba(34, 197, 94, 0.5);
-}
   .p-4 > button {
     padding: 0.75rem 1.5rem;
     font-size: 0.8125rem;
+  }
+  
+  /* Mantener formato en móvil */
+  .p-4 > div > tbody tr td:nth-child(4) ul li {
+    font-size: 0.85rem;
+    padding: 0.875rem;
+  }
+  
+  .p-4 > div > tbody tr td:nth-child(4) ul li br {
+    display: block;
   }
 }
 
@@ -392,4 +420,40 @@ h2.text-xl.font-bold {
   .p-4 > button {
     width: 100%;
   }
+  
+  /* Asegurar formato consistente en pantallas muy pequeñas */
+  .p-4 > div > tbody tr td:nth-child(4) ul li {
+    font-size: 0.8rem;
+  }
+}
+
+.text-xl {
+  font-size: 1.875rem;
+  color: #ffffff !important;
+  margin: 0;
+  font-weight: 700;
+}
+
+.p-4 > button,
+.mb-4 > button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #ffffff;
+  border: none;
+  padding: 0.875rem 2rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(50, 40, 128, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.p-4 > button:hover,
+.mb-4 > button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(50, 40, 128, 0.3);
 }

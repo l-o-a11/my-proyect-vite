@@ -1,16 +1,34 @@
 import { useEffect, useState } from "react";
 import Ordeneservice from "../ordenes/Ordeneservi";
 import "./ordenes.css";
+import productoService from "../productos/productoservi"; 
 
 import { useNavigate } from "react-router-dom";
 export default function Ordenes() {
   const [ordenes, setOrdenes] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [productos, setProductos] = useState([]);
+
 const navigate = useNavigate();
 const fromOrdenes= ()=>{
   navigate("/dashboard/fromOrdenes")
 }
+useEffect(() => {
+  const fetchProductos = async () => {
+    try {
+      const listproductos = await productoService.listar();
+      if (listproductos.productos) {
+        setProductos(listproductos.productos);
+      } else {
+        setProductos(listproductos);
+      }
+    } catch (error) {
+      console.error("Error cargando productos:", error);
+    }
+  };
+  fetchProductos();
+}, []);
 
   // mover fetchOrdenes afuera del useEffect
   const fetchOrdenes = async () => {
@@ -58,19 +76,22 @@ const fromOrdenes= ()=>{
         ordenes.map((orden) => (
           <tr key={orden._id}>
             <td>{orden._id}</td>
-            <td>{orden.usuarioId?.nombre || "Usuario desconocido"}</td>
+              <td>{orden.usuarioId.nombre || "Usuario desconocido"}</td>
             <td>{new Date(orden.createdAt).toLocaleDateString("es-CO")}</td>
             <td>
-              <ul>
-                {orden.detalles.map((detalle) => (
-                  <li key={detalle._id}>
-                    Producto: {detalle.productoId} <br />
-                    Cantidad: {detalle.cantidad} <br />
-                    Precio: ${detalle.precioUnitario} <br />
-                    Subtotal: ${detalle.subtotal}
-                  </li>
-                ))}
-              </ul>
+              <ul className="ul-orden">
+  {orden.detalles.map((detalle, index) => {
+    const prod = productos.find(p => p._id === detalle.productoId);
+    return (
+      <li key={detalle.productoId || index}>
+        Producto: {prod ? prod.nombre : "Producto desconocido"} <br />
+        Cantidad: {detalle.cantidad} <br />
+        Precio: ${detalle.precioUnitario || "N/A"} <br />
+        Subtotal: ${detalle.subtotal}
+      </li>
+    );
+  })}
+</ul>
             </td>
             <td>Total ${orden.total}</td>
             <td>{orden.estado}</td>
