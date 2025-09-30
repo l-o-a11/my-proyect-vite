@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API_URL = "http://localhost:3000/api";
+const API_URL = "https://sistema-de-gesti-n-og5r.onrender.com/api";
 
 export const authServices = {
   // LOGIN
