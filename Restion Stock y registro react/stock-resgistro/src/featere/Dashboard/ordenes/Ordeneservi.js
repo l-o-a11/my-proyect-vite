@@ -1,4 +1,4 @@
-const API_URL = "https://sistema-de-gesti-n-og5r.onrender.com/api";
+const API_URL = "http://localhost:3000/api";
 
 const Ordeneservice = {
   async listar() {

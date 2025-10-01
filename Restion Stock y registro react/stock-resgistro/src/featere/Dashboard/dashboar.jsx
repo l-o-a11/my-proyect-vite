@@ -16,7 +16,7 @@ export default function Dashboard() {
         <li><Link to="/dashboard/ordenes">Ordenes</Link></li>
         <li>
           <button onClick={handleLogout} className="logout-button">
-            Cerrar sección
+            Cerrar sesión
           </button>
         </li>
       </ul>

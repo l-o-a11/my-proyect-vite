@@ -81,7 +81,7 @@ export default function Registro() {
   const data = await authServices.register(formData);
   if (data && data._id) {  //  el usuario se creó correctamente
     setTimeout(() => {
-      navigate("/"); // redirige al login
+      navigate("/"); 
     }, 1500);
   } else {
     alert(data.error?.error || "Error en el registro ");
